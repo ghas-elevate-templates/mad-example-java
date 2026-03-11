@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>mad-example-java</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>MAD Example - Java Vulnerable App</name>
+    <description>
+        Dummy Java application designed to produce CodeQL results when scanned
+        with the GitHub Security Lab community extension packs:
+        - githubsecuritylab/codeql-java-extensions
+        - githubsecuritylab/codeql-java-library-sources
+    </description>
+
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Play Framework (sources modeled by codeql-java-extensions) -->
+        <dependency>
+            <groupId>com.typesafe.play</groupId>
+            <artifactId>play_2.13</artifactId>
+            <version>2.8.19</version>
+        </dependency>
+
+        <!-- GraphQL Java (sources modeled by codeql-java-extensions) -->
+        <dependency>
+            <groupId>com.graphql-java</groupId>
+            <artifactId>graphql-java</artifactId>
+            <version>21.3</version>
+        </dependency>
+
+        <!-- Spring Web (sources modeled by codeql-java-extensions) -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-web</artifactId>
+            <version>5.3.30</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-webmvc</artifactId>
+            <version>5.3.30</version>
+        </dependency>
+
+        <!-- javax.servlet (additional uri-path sources modeled by codeql-java-extensions) -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <version>4.0.1</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- io.ebean (SQL injection sinks modeled by codeql-java-extensions) -->
+        <dependency>
+            <groupId>io.ebean</groupId>
+            <artifactId>ebean</artifactId>
+            <version>13.25.0</version>
+        </dependency>
+
+        <!-- Neo4j Java Driver (injection sinks modeled by codeql-java-extensions) -->
+        <dependency>
+            <groupId>org.neo4j.driver</groupId>
+            <artifactId>neo4j-java-driver</artifactId>
+            <version>5.13.0</version>
+        </dependency>
+
+        <!-- JSch - SSH (command injection sinks modeled by codeql-java-extensions) -->
+        <dependency>
+            <groupId>com.jcraft</groupId>
+            <artifactId>jsch</artifactId>
+            <version>0.1.55</version>
+        </dependency>
+
+        <!-- Apache Commons IO (summaries modeled by codeql-java-extensions & library-sources) -->
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>2.15.1</version>
+        </dependency>
+
+        <!-- Apache Commons Lang (summaries modeled by codeql-java-extensions & library-sources) -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.14.0</version>
+        </dependency>
+
+        <!-- Guava (summaries modeled by codeql-java-library-sources) -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>32.1.3-jre</version>
+        </dependency>
+
+        <!-- FasterXML Jackson (summaries modeled by codeql-java-extensions & library-sources) -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.16.0</version>
+        </dependency>
+
+        <!-- OkHttp (summaries modeled by codeql-java-library-sources) -->
+        <dependency>
+            <groupId>com.squareup.okhttp3</groupId>
+            <artifactId>okhttp</artifactId>
+            <version>4.12.0</version>
+        </dependency>
+
+        <!-- REST.li (sources modeled by codeql-java-extensions) -->
+        <dependency>
+            <groupId>com.linkedin.pegasus</groupId>
+            <artifactId>restli-server</artifactId>
+            <version>29.49.7</version>
+        </dependency>
+
+        <!-- Undertow (sources modeled by codeql-java-extensions) -->
+        <dependency>
+            <groupId>io.undertow</groupId>
+            <artifactId>undertow-core</artifactId>
+            <version>2.3.10.Final</version>
+        </dependency>
+
+        <!-- JFinal (sources modeled by codeql-java-extensions) -->
+        <dependency>
+            <groupId>com.jfinal</groupId>
+            <artifactId>jfinal</artifactId>
+            <version>5.1.2</version>
+        </dependency>
+
+        <!-- Apache Wicket (sources modeled by codeql-java-extensions) -->
+        <dependency>
+            <groupId>org.apache.wicket</groupId>
+            <artifactId>wicket-core</artifactId>
+            <version>9.15.0</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>11</source>
+                    <target>11</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
