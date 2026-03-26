@@ -47,7 +47,7 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-webmvc</artifactId>
-            <version>5.3.30</version>
+            <version>6.2.10</version>
         </dependency>
 
         <!-- javax.servlet (additional uri-path sources modeled by codeql-java-extensions) -->
